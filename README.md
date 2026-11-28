@@ -18,7 +18,7 @@ Sister sites, linked in the header and footer:
 - Request list and contact form
 - Guides: ring size, alloys, profiles, care
 - FAQ, about, contact
-- Imprint, privacy, terms (register, legal form and VAT ID are marked placeholders)
+- Imprint, privacy, terms (final texts; the imprint names Fatlum in Munich and the email only)
 
 ## Configurator
 
