@@ -215,7 +215,6 @@ const de = {
     added: "Auf der Liste",
     reserve: "Diese Konfiguration anfragen",
   },
-  legalNotice: "Angaben in eckigen Klammern sind Platzhalter und werden vor dem Start ersetzt.",
   notFound: {
     title: "Diese Seite gibt es nicht.",
     text: "Der Weg ist falsch oder das Stück ist nicht mehr geführt.",
@@ -451,7 +450,6 @@ const en: Dict = {
     added: "On the list",
     reserve: "Request this configuration",
   },
-  legalNotice: "Anything in square brackets is a placeholder and will be replaced before launch.",
   notFound: {
     title: "This page is not here.",
     text: "The path is wrong, or the piece is no longer offered.",
