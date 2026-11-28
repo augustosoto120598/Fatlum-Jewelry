@@ -2,13 +2,13 @@
 import Link from "next/link";
 import { useState } from "react";
 import { dict } from "@/lib/i18n";
-import type { Locale, RingConfig } from "@/lib/types";
+import type { HmConfigPayload, Locale } from "@/lib/types";
 
 export type EnquiryItem = {
   kind: "product" | "configuration";
   qty: number;
   slug?: string;
-  payload?: RingConfig;
+  payload?: HmConfigPayload;
 };
 
 const emailOk = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);

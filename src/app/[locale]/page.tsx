@@ -10,8 +10,13 @@ import { categoryPhoto, imageSizes, type JewelryId } from "@/lib/image-slots";
 import { takeLocale } from "@/lib/locale";
 import { SITE, pageMeta } from "@/lib/seo";
 import { CONTACT } from "@/lib/site";
+import { locales } from "@/lib/types";
 
 export const revalidate = 60;
+
+export function generateStaticParams() {
+  return locales.map((locale) => ({ locale }));
+}
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const locale = await takeLocale(params);

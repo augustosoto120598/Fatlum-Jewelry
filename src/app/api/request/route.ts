@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { getProducts } from "@/lib/catalog";
+import { getOptions, getProducts } from "@/lib/catalog";
 import { sendEnquiryMails, type EnquiryLine } from "@/lib/enquiry-mail";
-import { describeRing, parseRingConfig, ringNames } from "@/lib/ring-config";
+import { configTitles, describeHmConfig, parseHmConfigPayload } from "@/lib/ring-hm";
 import type { Locale } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -36,6 +36,8 @@ export async function POST(req: Request) {
   if (source === "request_list" && rawItems.length === 0) return NextResponse.json({ error: "empty" }, { status: 400 });
 
   const products = rawItems.some((item) => item && typeof item === "object" && (item as { kind?: string }).kind === "product") ? await getProducts() : [];
+  const needsConfig = rawItems.some((item) => item && typeof item === "object" && (item as { kind?: string }).kind === "configuration");
+  const catalogOptions = needsConfig ? await getOptions() : null;
   const lines: EnquiryLine[] = [];
 
   for (const raw of rawItems) {
@@ -56,16 +58,17 @@ export async function POST(req: Request) {
       continue;
     }
     if (row.kind !== "configuration") return NextResponse.json({ error: "invalid" }, { status: 400 });
-    const ring = parseRingConfig(row.payload);
-    if (!ring) return NextResponse.json({ error: "invalid" }, { status: 400 });
-    const names = ringNames(ring);
+    if (!catalogOptions) return NextResponse.json({ error: "invalid" }, { status: 400 });
+    const config = parseHmConfigPayload(row.payload, catalogOptions);
+    if (!config) return NextResponse.json({ error: "invalid" }, { status: 400 });
+    const names = configTitles(config, catalogOptions, locale);
     lines.push({
       item_type: "configuration",
       sku: names.sku,
-      name_de: `${names.name_de}: ${describeRing(ring, "de")}`,
-      name_en: `${names.name_en}: ${describeRing(ring, "en")}`,
+      name_de: `${names.name_de}: ${describeHmConfig(config, catalogOptions, "de")}`,
+      name_en: `${names.name_en}: ${describeHmConfig(config, catalogOptions, "en")}`,
       quantity,
-      payload: { ...ring, summary_de: describeRing(ring, "de"), summary_en: describeRing(ring, "en") },
+      payload: { ...config, summary_de: describeHmConfig(config, catalogOptions, "de"), summary_en: describeHmConfig(config, catalogOptions, "en") },
     });
   }
 

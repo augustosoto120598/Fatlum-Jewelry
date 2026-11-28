@@ -14,7 +14,7 @@ Sister sites, linked in the header and footer:
 - Home
 - Collections: wedding rings, engagement rings, other rings, chains, earrings, pendants
 - Product detail with “add to request list” and “request price”
-- Ring configurator (single finished ring, wedding pair, or trade blank)
+- Ring configurator (Heimerle+Meule-style profile/sinter rings: HM profiles, alloys, full dimensions, groove)
 - Request list and contact form
 - Guides: ring size, alloys, profiles, care
 - FAQ, about, contact
@@ -22,7 +22,7 @@ Sister sites, linked in the header and footer:
 
 ## Configurator
 
-A lazy-loaded react-three-fiber model. Finished rings: yellow, white and rose gold in 585 and 750, platinum 950, diamond shape, carat (the stone scales), solitaire / halo / pavé, German size, inside engraving. Blanks: metal, width and size, without a stone. While the canvas loads, a studio photograph stands in. The enquiry stores the full configuration. No price, no payment.
+Step configurator aligned with ring-o.de: Profilring or Sinterring, single ring or pair, numbered HM profiles, Heimerle+Meule material numbers, full Abmessung fields (width, wall, size, radii, corners), and U/V groove. Cross-section sketch preview (not the old engagement 3D model). The enquiry stores the full payload. No price, no payment.
 
 ## Photographs
 

@@ -157,6 +157,50 @@ export type RingConfig = {
   engraving: string;
 };
 
+export type HmGrooveCode = "none" | "u" | "v";
+export type HmRingType = "profilring" | "sinterring";
+export type HmQuantity = "single" | "pair";
+export type HmStep = "profil" | "legierung" | "abmessung" | "nut" | "summary";
+
+export type HmDimensions = {
+  width_mm: number;
+  wall_mm: number;
+  size_mm: number;
+  radius_outer_mm: number;
+  radius_inner_mm: number;
+  side_wall_mm: number;
+  corner_outer_mm: number;
+  corner_inner_mm: number;
+};
+
+export type HmGroove = {
+  code: Exclude<HmGrooveCode, "none">;
+  position_mm: number;
+  width_mm: number;
+  depth_mm: number;
+};
+
+export type HmRingDraft = {
+  profile_id: number;
+  alloy_code: string;
+  dimensions: HmDimensions;
+  grooves: HmGroove[];
+};
+
+export type HmTemplate = {
+  id: string;
+  name: string;
+  created_at: string;
+  payload: HmConfigPayload;
+};
+
+export type HmConfigPayload = {
+  version: 1;
+  ring_type: HmRingType;
+  quantity: HmQuantity;
+  rings: [HmRingDraft, HmRingDraft];
+};
+
 export type CartLine = {
   key: string;
   kind: "product" | "configuration";
@@ -169,5 +213,5 @@ export type CartLine = {
   detail_en: string;
   glyph?: GlyphKind;
   tone?: MetalTone;
-  payload?: RingConfig;
+  payload?: HmConfigPayload;
 };

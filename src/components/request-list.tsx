@@ -3,11 +3,27 @@ import Link from "next/link";
 import { useCart } from "./cart";
 import { EnquiryForm } from "./enquiry-form";
 import { ProductVisual } from "./product-visual";
-import { StudioFrame } from "./studio-image";
+import { ProfileMark } from "./glyphs";
 import { dict } from "@/lib/i18n";
+import { catalogProfileForHm, hmAlloyByCode } from "@/lib/hm-catalog";
+import { fallbackOptions } from "@/lib/fallback";
 import { imageSizes } from "@/lib/image-slots";
-import { parseRingConfig } from "@/lib/ring-config";
-import type { Locale } from "@/lib/types";
+import { parseHmConfigPayload } from "@/lib/ring-hm";
+import type { HmConfigPayload, Locale } from "@/lib/types";
+
+const options = fallbackOptions();
+
+function ConfigThumb({ payload, l }: { payload: HmConfigPayload; l: Locale }) {
+  const ring = payload.rings[0];
+  const prof = catalogProfileForHm(ring.profile_id, options);
+  const alloy = hmAlloyByCode(ring.alloy_code);
+  return (
+    <div className="flex aspect-square items-center justify-center bg-paper p-3">
+      {prof ? <ProfileMark path={prof.svg_path} active /> : <span className="font-serif text-3xl text-ink">{ring.profile_id}</span>}
+      <span className="sr-only">{alloy?.code}</span>
+    </div>
+  );
+}
 
 export function RequestList({ l }: { l: Locale }) {
   const t = dict(l);
@@ -30,13 +46,16 @@ export function RequestList({ l }: { l: Locale }) {
         {items.map((item) => {
           const name = l === "en" ? item.name_en : item.name_de;
           const detail = l === "en" ? item.detail_en : item.detail_de;
+          const config = item.kind === "configuration" && item.payload ? parseHmConfigPayload(item.payload, options) : null;
           return (
             <li key={item.key} className="grid grid-cols-[6.5rem_1fr] gap-4 py-6 sm:grid-cols-[8rem_1fr_auto]">
               <div className="bg-paper">
                 {item.kind === "product" && item.glyph && item.tone && item.slug ? (
                   <ProductVisual slug={item.slug} glyph={item.glyph} tone={item.tone} alt="" locale={l} ratio="aspect-square" sizes={imageSizes.thumb} />
+                ) : config ? (
+                  <ConfigThumb payload={config} l={l} />
                 ) : (
-                  <StudioFrame id={item.payload?.mode === "blank" ? "ring-blanks" : "engagement-ring-solitaire"} locale={l} alt="" sizes={imageSizes.thumb} ratio="aspect-square" />
+                  <div className="flex aspect-square items-center justify-center bg-paper font-serif text-2xl text-stone">FJ</div>
                 )}
               </div>
               <div className="min-w-0">
@@ -63,7 +82,7 @@ export function RequestList({ l }: { l: Locale }) {
           kind: item.kind,
           qty: item.qty,
           slug: item.slug,
-          payload: item.payload ? parseRingConfig(item.payload) ?? undefined : undefined,
+          payload: item.kind === "configuration" && item.payload ? parseHmConfigPayload(item.payload, options) ?? undefined : undefined,
         }))}
       />
     </div>

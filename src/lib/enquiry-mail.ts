@@ -1,5 +1,5 @@
 import { Resend } from "resend";
-import { metalByCode, SETTINGS, SHAPES } from "@/lib/ring-config";
+import { hmRowsForMail } from "@/lib/ring-hm";
 
 export const DEFAULT_MAIL_FROM = "Fatlum Jewelry <info@fatlum.jewelry>";
 export const DEFAULT_MAIL_TO = "info@fatlum.jewelry";
@@ -37,28 +37,9 @@ function mailTo() {
   return process.env.MAIL_TO?.trim() || DEFAULT_MAIL_TO;
 }
 
-function ringRows(payload: Record<string, unknown>): [string, string][] {
-  const mode = payload.mode === "blank" ? "blank" : payload.mode === "finished" ? "finished" : null;
-  if (!mode || typeof payload.metal !== "string") return [];
-  const metal = metalByCode(payload.metal);
-  const rows: [string, string][] = [
-    ["Art / Type", mode === "blank" ? "Rohling / Blank" : "Fertiger Ring / Finished ring"],
-    ["Metall / Metal", `${metal.fineness} ${metal.de} / ${metal.en} (${payload.metal})`],
-  ];
-  if (mode === "finished") {
-    const shape = SHAPES.find((item) => item.code === payload.shape);
-    const setting = SETTINGS.find((item) => item.code === payload.setting);
-    rows.push(
-      ["Stein / Stone", shape ? `${shape.de} / ${shape.en}` : String(payload.shape ?? "")],
-      ["Karat / Carat", typeof payload.carat === "number" ? payload.carat.toFixed(2) : String(payload.carat ?? "")],
-      ["Fassung / Setting", setting ? `${setting.de} / ${setting.en}` : String(payload.setting ?? "")],
-      ["Gravur / Engraving", typeof payload.engraving === "string" && payload.engraving ? payload.engraving : "—"],
-    );
-  } else if (typeof payload.width_mm === "number") {
-    rows.push(["Breite / Width", `${payload.width_mm.toFixed(1)} mm`]);
-  }
-  if (typeof payload.size_mm === "number") rows.push(["Größe / Size (mm)", String(payload.size_mm)]);
-  return rows;
+function ringRows(payload: Record<string, unknown>, locale: "de" | "en"): [string, string][] {
+  if (payload.version === 1 || Array.isArray(payload.rings)) return hmRowsForMail(payload, locale);
+  return [];
 }
 
 function detailRows(mail: EnquiryMail): [string, string][] {
@@ -77,7 +58,7 @@ function detailRows(mail: EnquiryMail): [string, string][] {
 function lineBlocks(mail: EnquiryMail): { title: string; rows: [string, string][] }[] {
   return mail.lines.map((line, index) => {
     const title = `${index + 1}. ${line.quantity} × ${line.name_de} / ${line.name_en} (${line.sku})`;
-    const rows = line.item_type === "configuration" ? ringRows(line.payload) : Object.entries(line.payload).map(([key, value]) => [key, String(value)] as [string, string]);
+    const rows = line.item_type === "configuration" ? ringRows(line.payload, mail.locale) : Object.entries(line.payload).map(([key, value]) => [key, String(value)] as [string, string]);
     return { title, rows };
   });
 }

@@ -12,7 +12,7 @@ type Ctx = {
   ready: boolean;
 };
 const C = createContext<Ctx | null>(null);
-const KEY = "fatlum-jewelry-request-v2";
+const KEY = "fatlum-jewelry-request-v3";
 const clamp = (q: number) => Math.max(1, Math.min(10, Math.floor(q || 1)));
 
 export function CartProvider({ children }: { children: React.ReactNode }) {

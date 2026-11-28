@@ -165,6 +165,9 @@ export function Header({ l }: { l: Locale }) {
           <Link className={`${desk} ${current(`/${l}/kontakt`)}`} href={`/${l}/kontakt`} onMouseEnter={() => setOpen(null)}>{t.nav.contact}</Link>
         </nav>
         <div className="flex items-center gap-1">
+          <nav aria-label={l === "de" ? "Sprache" : "Language"} className="xl:hidden">
+            <LangSwitch l={l} />
+          </nav>
           <CartBadge label={t.nav.request} href={`/${l}/anfrage`} />
           <button
             ref={menuBtn}
@@ -283,7 +286,6 @@ export function Breadcrumb({ l, items }: { l: Locale; items: { href?: string; la
 export function Shell({ l, crumbs, children, wide = false }: { l: Locale; crumbs?: { href?: string; label: string }[]; children: React.ReactNode; wide?: boolean }) {
   return (
     <>
-      <a href="#content" className="skip-link">{dict(l).skip}</a>
       <Header l={l} />
       <main id="content">
         <div className={`mx-auto px-5 md:px-8 ${wide ? "max-w-[1240px]" : "max-w-[1180px]"}`}>

@@ -10,6 +10,7 @@ export function StudioFrame({
   priority = false,
   ratio = "aspect-square",
   fit = "contain",
+  background,
 }: {
   id: JewelryId;
   locale?: Locale;
@@ -18,11 +19,14 @@ export function StudioFrame({
   priority?: boolean;
   ratio?: string;
   fit?: "contain" | "cover";
+  /** Override frame fill; cutout assets default to transparent. */
+  background?: string;
 }) {
   const image = jewelryImages[id];
   const label = alt ?? (locale === "en" ? image.alt_en : image.alt_de);
+  const frameBackground = background ?? (image.cutout ? "transparent" : STUDIO);
   return (
-    <div className={`relative overflow-hidden ${ratio}`} style={{ background: STUDIO }}>
+    <div className={`relative overflow-hidden ${ratio}`} style={{ background: frameBackground }}>
       <Image
         src={image.src}
         alt={label}
@@ -30,6 +34,7 @@ export function StudioFrame({
         sizes={sizes}
         priority={priority}
         quality={82}
+        unoptimized={Boolean(image.cutout)}
         className={fit === "cover" ? "object-cover" : "object-contain"}
       />
     </div>
