@@ -1,5 +1,7 @@
 import { Resend } from "resend";
+import { BRAND_LOCKUP_SRC } from "@/components/brand-logo";
 import { hmRowsForMail } from "@/lib/ring-hm";
+import { SITE } from "@/lib/seo";
 
 export const DEFAULT_MAIL_FROM = "Fatlum Jewelry <info@fatlum.jewelry>";
 export const DEFAULT_MAIL_TO = "info@fatlum.jewelry";
@@ -72,7 +74,9 @@ function htmlTable(rows: [string, string][]) {
 }
 
 function wrap(inner: string) {
-  return `<div style="font-family:Georgia,serif;background:#f3f0ea;color:#1a1814;padding:32px;line-height:1.5"><p style="letter-spacing:0.28em;font-size:13px;margin:0 0 24px">FATLUM JEWELRY</p>${inner}</div>`;
+  const logoUrl = `${SITE}${BRAND_LOCKUP_SRC}`;
+  const logo = `<a href="${SITE}/de" style="display:inline-block;text-decoration:none;margin:0 0 24px"><img src="${logoUrl}" alt="Fatlum Jewelry" width="220" height="44" style="display:block;height:44px;width:auto;max-width:220px" /></a>`;
+  return `<div style="font-family:Georgia,serif;background:#f3f0ea;color:#1a1814;padding:32px;line-height:1.5">${logo}${inner}</div>`;
 }
 
 function shopBodies(mail: EnquiryMail, ref: string) {

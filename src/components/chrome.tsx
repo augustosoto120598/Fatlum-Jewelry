@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { BrandLogo } from "./brand-logo";
 import { CartBadge } from "./cart";
 import { CONTACT, SISTER } from "@/lib/site";
 import { dict } from "@/lib/i18n";
@@ -103,7 +104,7 @@ export function Header({ l }: { l: Locale }) {
   const menu = mobile ? (
         <div ref={panel} id={menuId} role="dialog" aria-modal="true" aria-label={t.menu} className="fixed inset-0 z-[80] overflow-y-auto bg-ivory xl:hidden">
           <div className="sticky top-0 flex h-16 items-center justify-between border-b border-line bg-ivory px-5">
-            <span className="font-serif text-xl tracking-[0.22em]">FATLUM</span>
+            <BrandLogo href={`/${l}`} as="link" />
             <button ref={closeBtn} type="button" className="inline-flex min-h-11 items-center border border-ink px-3 text-[11px] uppercase tracking-[0.18em]" onClick={() => setMobile(false)}>{t.close}</button>
           </div>
           <nav className="px-5 pb-24" aria-label="Mobile">
@@ -149,13 +150,7 @@ export function Header({ l }: { l: Locale }) {
         </div>
       </div>
       <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between gap-3 px-5 md:px-8">
-        <Link href={`/${l}`} className="flex min-h-11 items-center gap-3">
-          <img src="/images/brand/fatlum-logo.png" alt="" width={36} height={36} className="h-9 w-9 rounded-full object-cover" />
-          <span className="leading-none">
-            <span className="block font-serif text-[1.15rem] tracking-[0.12em] text-ink min-[420px]:text-[1.35rem] min-[420px]:tracking-[0.2em]">FATLUM</span>
-            <span className="mt-1 hidden text-[9px] tracking-[0.32em] text-stone min-[420px]:block">JEWELRY</span>
-          </span>
-        </Link>
+        <BrandLogo href={`/${l}`} as="link" showJewelry jewelryOnSmallScreens={false} />
         <nav className="hidden items-center xl:flex" aria-label="Main">
           <button type="button" className={desk} aria-expanded={open === "rings"} onMouseEnter={() => setOpen("rings")} onClick={() => setOpen(open === "rings" ? null : "rings")}>{t.nav.rings}</button>
           <button type="button" className={desk} aria-expanded={open === "jewelry"} onMouseEnter={() => setOpen("jewelry")} onClick={() => setOpen(open === "jewelry" ? null : "jewelry")}>{t.nav.jewelry}</button>
@@ -213,10 +208,7 @@ export function Footer({ l }: { l: Locale }) {
     <footer className="mt-24 border-t border-line bg-ivory">
       <div className="mx-auto grid max-w-[1240px] gap-12 px-5 py-16 sm:grid-cols-2 md:px-8 lg:grid-cols-4 lg:py-20">
         <div className="sm:col-span-2 lg:col-span-1">
-          <div className="flex items-center gap-3">
-            <img src="/images/brand/fatlum-logo.png" alt="" width={36} height={36} className="h-9 w-9 rounded-full object-cover" />
-            <span className="font-serif text-xl tracking-[0.22em]">FATLUM</span>
-          </div>
+          <BrandLogo as="static" />
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-stone">{t.footer.blurb}</p>
           <address className="mt-5 not-italic text-sm leading-relaxed">
             {CONTACT.street}<br />{CONTACT.city}<br />{l === "de" ? CONTACT.countryDe : CONTACT.countryEn}
