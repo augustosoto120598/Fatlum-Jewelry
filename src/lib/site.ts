@@ -1,7 +1,7 @@
 export const SISTER = {
-  gold: "https://honeydew-seahorse-267054.hostingersite.com",
-  jewelry: "https://top-orangered-kudu-52.hostingersite.com",
-  diamonds: "https://little-mistyrose-starling-03.hostingersite.com",
+  gold: "https://fatlum.gold",
+  jewelry: "https://fatlum.jewelry",
+  diamonds: "https://fatlum.diamonds",
 } as const;
 
 export const CONTACT = {

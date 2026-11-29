@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { Locale } from "./types";
 
-export const SITE = "https://top-orangered-kudu-52.hostingersite.com";
+export const SITE = "https://fatlum.jewelry";
 
 export function pageMeta(locale: Locale, title: string, description: string, path = "", absolute = false): Metadata {
   const pathname = `/${locale}${path}`;
