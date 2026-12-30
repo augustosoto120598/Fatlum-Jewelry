@@ -41,9 +41,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     address: { "@type": "PostalAddress", streetAddress: CONTACT.street, postalCode: "80539", addressLocality: "München", addressCountry: "DE" },
   };
   return (
-    <Shell l={locale} wide>
+    <Shell l={locale} wide leading={<HomeHero locale={locale} copy={t.hero} />}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <HomeHero locale={locale} copy={t.hero} />
 
       <ul className="border-t border-line">
         {t.landing.rows.map(([title, note, href]) => {

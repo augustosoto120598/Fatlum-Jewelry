@@ -275,11 +275,25 @@ export function Breadcrumb({ l, items }: { l: Locale; items: { href?: string; la
   );
 }
 
-export function Shell({ l, crumbs, children, wide = false }: { l: Locale; crumbs?: { href?: string; label: string }[]; children: React.ReactNode; wide?: boolean }) {
+export function Shell({
+  l,
+  crumbs,
+  children,
+  wide = false,
+  leading,
+}: {
+  l: Locale;
+  crumbs?: { href?: string; label: string }[];
+  children: React.ReactNode;
+  wide?: boolean;
+  /** Full-viewport blocks (e.g. home hero video) rendered above the content column. */
+  leading?: React.ReactNode;
+}) {
   return (
     <>
       <Header l={l} />
       <main id="content">
+        {leading}
         <div className={`mx-auto px-5 md:px-8 ${wide ? "max-w-[1240px]" : "max-w-[1180px]"}`}>
           {crumbs && <Breadcrumb l={l} items={crumbs} />}
           {children}
