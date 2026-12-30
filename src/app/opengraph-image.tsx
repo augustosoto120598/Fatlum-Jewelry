@@ -6,7 +6,7 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default async function OpenGraphImage() {
-  const emblem = await readFile(join(process.cwd(), "public/images/brand/fatlum-logo.png"));
+  const emblem = await readFile(join(process.cwd(), "public/images/brand/fatlum-jewelry-emblem-512.png"));
   const emblemSrc = `data:image/png;base64,${emblem.toString("base64")}`;
 
   return new ImageResponse(
@@ -25,7 +25,7 @@ export default async function OpenGraphImage() {
       >
         <div style={{ display: "flex", alignItems: "center", gap: 28 }}>
           {/* eslint-disable-next-line @next/next/no-img-element -- required for next/og */}
-          <img src={emblemSrc} alt="" width={96} height={96} style={{ borderRadius: 9999, objectFit: "cover" }} />
+          <img src={emblemSrc} alt="" width={96} height={96} style={{ objectFit: "contain" }} />
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ display: "flex", fontFamily: "Georgia", fontSize: 56, letterSpacing: 18 }}>FATLUM</div>
             <div style={{ display: "flex", marginTop: 8, fontSize: 16, letterSpacing: 12, color: "#5c564e" }}>JEWELRY</div>

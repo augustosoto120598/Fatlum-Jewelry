@@ -1,8 +1,9 @@
+import Image from "next/image";
 import Link from "next/link";
 
-export const BRAND_EMBLEM_SRC = "/images/brand/fatlum-logo.png";
-export const BRAND_EMBLEM_SVG = "/images/brand/fatlum-emblem.svg";
-export const BRAND_LOCKUP_SRC = "/images/brand/fatlum-lockup.png";
+export const BRAND_EMBLEM_SRC = "/images/brand/fatlum-jewelry-emblem.svg";
+export const BRAND_EMBLEM_SVG = BRAND_EMBLEM_SRC;
+export const BRAND_LOCKUP_SRC = "/images/brand/fatlum-jewelry-lockup.png";
 
 type BrandLogoProps = {
   className?: string;
@@ -15,7 +16,7 @@ type BrandLogoProps = {
 
 export function BrandLogo({
   className = "",
-  emblemClassName = "h-9 w-9 rounded-full object-cover",
+  emblemClassName = "h-9 w-9 shrink-0",
   showJewelry = true,
   jewelryOnSmallScreens = true,
   href,
@@ -25,7 +26,7 @@ export function BrandLogo({
 
   const mark = (
     <>
-      <img src={BRAND_EMBLEM_SRC} alt="" width={36} height={36} className={emblemClassName} />
+      <Image src={BRAND_EMBLEM_SRC} alt="" width={36} height={36} className={emblemClassName} unoptimized />
       <span className="leading-none">
         <span className="block font-serif text-[1.15rem] tracking-[0.12em] text-ink min-[420px]:text-[1.35rem] min-[420px]:tracking-[0.2em]">FATLUM</span>
         {showJewelry ? <span className={jewelryClass}>JEWELRY</span> : null}
