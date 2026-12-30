@@ -10,7 +10,7 @@ import { dict } from "@/lib/i18n";
 import { categoryPhoto, imageSizes, type JewelryId } from "@/lib/image-slots";
 import { takeLocale } from "@/lib/locale";
 import { SITE, pageMeta } from "@/lib/seo";
-import { CONTACT } from "@/lib/site";
+import { CONTACT, LEGAL_ENTITY } from "@/lib/site";
 import { locales } from "@/lib/types";
 
 export const revalidate = 60;
@@ -34,6 +34,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     "@context": "https://schema.org",
     "@type": "JewelryStore",
     name: "Fatlum Jewelry",
+    legalName: LEGAL_ENTITY,
     url: `${SITE}/${locale}`,
     image: `${SITE}/images/jewelry/hero-rings.webp`,
     telephone: CONTACT.phone,

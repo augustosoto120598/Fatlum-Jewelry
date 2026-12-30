@@ -1,4 +1,5 @@
 import type { Locale } from "./types";
+import { LEGAL_ENTITY } from "./site";
 
 const de = {
   brand: "Fatlum Jewelry",
@@ -93,7 +94,7 @@ const de = {
     email: "E-Mail",
     phone: "Telefon",
     message: "Nachricht",
-    consent: "Ich willige ein, dass Fatlum meine Angaben speichert, um diese Anfrage zu beantworten, und mich dazu kontaktiert. Hinweise stehen in der Datenschutzerklärung.",
+    consent: `Ich willige ein, dass ${LEGAL_ENTITY} meine Angaben speichert, um diese Anfrage zu beantworten, und mich dazu kontaktiert. Hinweise stehen in der Datenschutzerklärung.`,
     submit: "Anfrage senden",
     sending: "Wird gesendet",
     noPayment: "Keine Zahlung auf dieser Seite.",
@@ -328,7 +329,7 @@ const en: Dict = {
     email: "Email",
     phone: "Phone",
     message: "Message",
-    consent: "I agree that Fatlum stores my details to answer this request and contacts me about it. See the privacy policy.",
+    consent: `I agree that ${LEGAL_ENTITY} stores my details to answer this request and contacts me about it. See the privacy policy.`,
     submit: "Send request",
     sending: "Sending",
     noPayment: "No payment on this page.",
