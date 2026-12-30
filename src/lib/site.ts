@@ -4,8 +4,11 @@ export const SISTER = {
   diamonds: "https://fatlum.diamonds",
 } as const;
 
+/** Legal entity (GmbH), distinct from site/brand names such as Fatlum Jewelry. */
+export const LEGAL_ENTITY = "FATLUM Diamond & Gold GmbH" as const;
+
 export const CONTACT = {
-  name: "Fatlum",
+  name: LEGAL_ENTITY,
   owner: "Augusto Soto",
   street: "Maximilianstraße 2",
   city: "80539 München",

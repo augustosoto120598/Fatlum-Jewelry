@@ -3,8 +3,7 @@ import { Shell, PageIntro } from "@/components/chrome";
 import { dict } from "@/lib/i18n";
 import { takeLocale } from "@/lib/locale";
 import { pageMeta } from "@/lib/seo";
-
-const EMAIL = "info@fatlum.jewelry";
+import { CONTACT, LEGAL_ENTITY } from "@/lib/site";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const locale = await takeLocale(params);
@@ -13,8 +12,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     locale,
     en ? "Privacy policy" : "Datenschutzerklärung",
     en
-      ? "Privacy policy for the Fatlum Jewelry website. The controller is Fatlum in Munich."
-      : "Datenschutzerklärung der Website Fatlum Jewelry. Verantwortlicher ist Fatlum in München.",
+      ? `Privacy policy for the Fatlum Jewelry website. The controller is ${LEGAL_ENTITY} in Munich.`
+      : `Datenschutzerklärung der Website Fatlum Jewelry. Verantwortlicher ist ${LEGAL_ENTITY} in München.`,
     "/datenschutz",
   );
 }
@@ -39,7 +38,17 @@ function PrivacyDe() {
       <section>
         <h2>1. Verantwortlicher</h2>
         <p>Verantwortlich für die Datenverarbeitung auf dieser Website (Fatlum Jewelry) ist:</p>
-        <p>Fatlum<br />München<br />Deutschland<br />E-Mail: <a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+        <p>
+          {LEGAL_ENTITY}
+          <br />
+          {CONTACT.street}
+          <br />
+          {CONTACT.city}
+          <br />
+          {CONTACT.countryDe}
+          <br />
+          E-Mail: <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+        </p>
       </section>
       <section>
         <h2>2. Überblick</h2>
@@ -55,7 +64,9 @@ function PrivacyDe() {
         <p>Ein verstecktes Feld dient ausschließlich dem Schutz vor automatisierten Nachrichten und wird nicht zur Kommunikation verwendet.</p>
         <p>Rechtsgrundlagen sind Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Schritte auf Ihre Anfrage) und Art. 6 Abs. 1 lit. a DSGVO (Einwilligung, die Sie über das entsprechende Kästchen erteilen). Die Einwilligung können Sie jederzeit mit Wirkung für die Zukunft widerrufen, indem Sie uns schreiben.</p>
         <p>Die Angaben werden gespeichert, damit wir Ihnen antworten und ein individuelles Angebot erstellen können. Die Speicherung erfolgt, sofern eingerichtet, bei Supabase in den Tabellen für Schmuckanfragen (<code>jewelry_inquiries</code> und <code>jewelry_inquiry_items</code>). Der Produktkatalog und die Optionen des Konfigurators können ebenfalls serverseitig aus Supabase geladen werden; dafür werden keine personenbezogenen Daten von Ihnen benötigt. Ist Supabase nicht eingerichtet, wird der Katalog aus hinterlegten Ersatzdaten geladen.</p>
-        <p>Ist der E-Mail-Dienst Resend eingerichtet, erhält Fatlum eine Benachrichtigung an info@fatlum.jewelry, und Sie erhalten eine Bestätigung an die angegebene Adresse. Ist Resend nicht eingerichtet, wird die Anfrage nur gespeichert, sofern die Datenbank erreichbar ist.</p>
+        <p>
+          Ist der E-Mail-Dienst Resend eingerichtet, erhält {LEGAL_ENTITY} eine Benachrichtigung an {CONTACT.email}, und Sie erhalten eine Bestätigung an die angegebene Adresse. Ist Resend nicht eingerichtet, wird die Anfrage nur gespeichert, sofern die Datenbank erreichbar ist.
+        </p>
         <p>Die Daten werden so lange aufbewahrt, wie es zur Bearbeitung der Anfrage erforderlich ist. Kommt später ein Vertrag zustande, können gesetzliche Aufbewahrungspflichten eine längere Speicherung verlangen.</p>
       </section>
       <section>
@@ -78,7 +89,9 @@ function PrivacyDe() {
       </section>
       <section>
         <h2>7. E-Mail-Versand</h2>
-        <p>Benachrichtigungen und Bestätigungen werden, sofern eingerichtet, über Resend versendet. Die Verarbeitung für das Fatlum-Konto ist in der Europäischen Union eingerichtet (Region eu-west-1). Empfänger sind Fatlum (info@fatlum.jewelry) und, bei einer Bestätigung, die Person, die das Formular abgeschickt hat.</p>
+        <p>
+          Benachrichtigungen und Bestätigungen werden, sofern eingerichtet, über Resend versendet. Die Verarbeitung für das Konto von {LEGAL_ENTITY} ist in der Europäischen Union eingerichtet (Region eu-west-1). Empfänger sind {LEGAL_ENTITY} ({CONTACT.email}) und, bei einer Bestätigung, die Person, die das Formular abgeschickt hat.
+        </p>
       </section>
       <section>
         <h2>8. E-Mail-Postfach</h2>
@@ -94,7 +107,9 @@ function PrivacyDe() {
       </section>
       <section>
         <h2>11. Ihre Rechte</h2>
-        <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch gegen eine Verarbeitung, die auf berechtigten Interessen beruht, sowie das Recht, eine erteilte Einwilligung zu widerrufen. Zur Ausübung dieser Rechte schreiben Sie an <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+        <p>
+          Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch gegen eine Verarbeitung, die auf berechtigten Interessen beruht, sowie das Recht, eine erteilte Einwilligung zu widerrufen. Zur Ausübung dieser Rechte schreiben Sie an <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.
+        </p>
         <p>Sie haben außerdem das Recht, sich bei einer Datenschutzaufsichtsbehörde zu beschweren. Zuständig ist insbesondere:</p>
         <p>Bayerisches Landesamt für Datenschutzaufsicht (BayLDA)<br />Promenade 18<br />91522 Ansbach<br /><a href="https://www.lda.bayern.de">https://www.lda.bayern.de</a></p>
       </section>
@@ -112,7 +127,17 @@ function PrivacyEn() {
       <section>
         <h2>1. Controller</h2>
         <p>The controller for the processing of personal data on this website (Fatlum Jewelry) is:</p>
-        <p>Fatlum<br />Munich<br />Germany<br />Email: <a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+        <p>
+          {LEGAL_ENTITY}
+          <br />
+          {CONTACT.street}
+          <br />
+          {CONTACT.city}
+          <br />
+          {CONTACT.countryEn}
+          <br />
+          Email: <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+        </p>
       </section>
       <section>
         <h2>2. Overview</h2>
@@ -128,7 +153,9 @@ function PrivacyEn() {
         <p>A hidden field is used only to deter automated messages and is not used for correspondence.</p>
         <p>The legal bases are Article 6(1)(b) GDPR (steps prior to entering into a contract, at your request) and Article 6(1)(a) GDPR (consent given by ticking the relevant box). You may withdraw consent at any time with effect for the future by writing to us.</p>
         <p>We store the details so that we can reply and prepare an individual offer. Where configured, the data is stored with Supabase in the jewellery enquiry tables (<code>jewelry_inquiries</code> and <code>jewelry_inquiry_items</code>). The product catalogue and the configurator options may also be loaded from Supabase on the server; that does not require any of your personal data. If Supabase is not configured, the catalogue is loaded from built-in fallback data.</p>
-        <p>If the email service Resend is configured, Fatlum receives a notification at info@fatlum.jewelry, and you receive a confirmation at the address you provided. If Resend is not configured, the enquiry is stored only, provided the database is available.</p>
+        <p>
+          If the email service Resend is configured, {LEGAL_ENTITY} receives a notification at {CONTACT.email}, and you receive a confirmation at the address you provided. If Resend is not configured, the enquiry is stored only, provided the database is available.
+        </p>
         <p>The data is kept for as long as it is needed to handle the enquiry. If a contract is later concluded, statutory retention duties may require a longer period.</p>
       </section>
       <section>
@@ -151,7 +178,9 @@ function PrivacyEn() {
       </section>
       <section>
         <h2>7. Sending email</h2>
-        <p>Notifications and confirmations are sent, where configured, through Resend. Processing for the Fatlum account is set up in the European Union (region eu-west-1). The recipients are Fatlum (info@fatlum.jewelry) and, for a confirmation, the person who submitted the form.</p>
+        <p>
+          Notifications and confirmations are sent, where configured, through Resend. Processing for the {LEGAL_ENTITY} account is set up in the European Union (region eu-west-1). The recipients are {LEGAL_ENTITY} ({CONTACT.email}) and, for a confirmation, the person who submitted the form.
+        </p>
       </section>
       <section>
         <h2>8. Email mailbox</h2>
@@ -167,7 +196,9 @@ function PrivacyEn() {
       </section>
       <section>
         <h2>11. Your rights</h2>
-        <p>You have the right of access, rectification, erasure, restriction of processing, data portability and objection to processing based on legitimate interests, and the right to withdraw consent. To exercise these rights, write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+        <p>
+          You have the right of access, rectification, erasure, restriction of processing, data portability and objection to processing based on legitimate interests, and the right to withdraw consent. To exercise these rights, write to <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.
+        </p>
         <p>You also have the right to lodge a complaint with a data-protection supervisory authority. In particular:</p>
         <p>Bayerisches Landesamt für Datenschutzaufsicht (BayLDA)<br />Promenade 18<br />91522 Ansbach<br />Germany<br /><a href="https://www.lda.bayern.de">https://www.lda.bayern.de</a></p>
       </section>

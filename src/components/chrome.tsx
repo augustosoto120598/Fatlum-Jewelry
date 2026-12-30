@@ -211,7 +211,7 @@ export function Footer({ l }: { l: Locale }) {
           <BrandLogo as="static" />
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-stone">{t.footer.blurb}</p>
           <address className="mt-5 not-italic text-sm leading-relaxed">
-            {CONTACT.street}<br />{CONTACT.city}<br />{l === "de" ? CONTACT.countryDe : CONTACT.countryEn}
+            {CONTACT.name}<br />{CONTACT.street}<br />{CONTACT.city}<br />{l === "de" ? CONTACT.countryDe : CONTACT.countryEn}
             <br /><a className="inline-flex min-h-11 items-center hover:text-metal" href={CONTACT.phoneHref}>{CONTACT.phone}</a>
             <br /><a className="inline-flex min-h-11 items-center hover:text-metal" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
           </address>
@@ -253,7 +253,7 @@ export function Footer({ l }: { l: Locale }) {
           </ul>
         </div>
       </div>
-      <div className="border-t border-line py-5 text-center text-[11px] tracking-[0.14em] text-stone">© {new Date().getFullYear()} Fatlum. {t.footer.rights}</div>
+      <div className="border-t border-line py-5 text-center text-[11px] tracking-[0.14em] text-stone">© {new Date().getFullYear()} {CONTACT.name}. {t.footer.rights}</div>
     </footer>
   );
 }

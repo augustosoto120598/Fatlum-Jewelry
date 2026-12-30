@@ -2,6 +2,7 @@ import { Resend } from "resend";
 import { BRAND_LOCKUP_SRC } from "@/components/brand-logo";
 import { hmRowsForMail } from "@/lib/ring-hm";
 import { SITE } from "@/lib/seo";
+import { CONTACT, LEGAL_ENTITY } from "@/lib/site";
 
 export const DEFAULT_MAIL_FROM = "Fatlum Jewelry <info@fatlum.jewelry>";
 export const DEFAULT_MAIL_TO = "info@fatlum.jewelry";
@@ -73,6 +74,11 @@ function htmlTable(rows: [string, string][]) {
   return rows.map(([key, value]) => `<tr><td style="padding:4px 16px 4px 0;color:#5c564e;vertical-align:top">${esc(key)}</td><td style="padding:4px 0;vertical-align:top">${esc(value).replace(/\n/g, "<br>")}</td></tr>`).join("");
 }
 
+function mailAddress(locale: "de" | "en") {
+  const country = locale === "de" ? CONTACT.countryDe : CONTACT.countryEn;
+  return `${LEGAL_ENTITY} · ${CONTACT.street} · ${CONTACT.city} · ${country}`;
+}
+
 function wrap(inner: string) {
   const logoUrl = `${SITE}${BRAND_LOCKUP_SRC}`;
   const logo = `<a href="${SITE}/de" style="display:inline-block;text-decoration:none;margin:0 0 24px"><img src="${logoUrl}" alt="Fatlum Jewelry" width="220" height="44" style="display:block;height:44px;width:auto;max-width:220px" /></a>`;
@@ -101,11 +107,13 @@ function customerBodies(mail: EnquiryMail, ref: string) {
   const intro = de
     ? `Guten Tag ${mail.name},\n\nwir haben Ihre Anfrage ${ref} erhalten. Es wurde nichts berechnet. Wir antworten mit einem persönlichen Angebot.`
     : `Hello ${mail.name},\n\nwe have your request ${ref}. Nothing has been charged. We will reply with a personal offer.`;
-  const text = [intro, "", ...blocks.flatMap((block) => [block.title, textTable(block.rows), ""]), "Fatlum Jewelry · info@fatlum.jewelry"].join("\n");
+  const text = [intro, "", ...blocks.flatMap((block) => [block.title, textTable(block.rows), ""]), mailAddress(mail.locale), `Fatlum Jewelry · ${CONTACT.email}`].join("\n");
   const htmlIntro = de
     ? `<p>Guten Tag ${esc(mail.name)},</p><p>wir haben Ihre Anfrage ${esc(ref)} erhalten. Es wurde nichts berechnet. Wir antworten mit einem persönlichen Angebot.</p>`
     : `<p>Hello ${esc(mail.name)},</p><p>we have your request ${esc(ref)}. Nothing has been charged. We will reply with a personal offer.</p>`;
-  const html = wrap(`${htmlIntro}${blocks.map((block) => `<h3 style="font-weight:400;margin:24px 0 8px">${esc(block.title)}</h3><table>${htmlTable(block.rows)}</table>`).join("")}<p style="font-size:13px;color:#5c564e">Fatlum Jewelry · info@fatlum.jewelry</p>`);
+  const html = wrap(
+    `${htmlIntro}${blocks.map((block) => `<h3 style="font-weight:400;margin:24px 0 8px">${esc(block.title)}</h3><table>${htmlTable(block.rows)}</table>`).join("")}<p style="font-size:13px;color:#5c564e;margin:24px 0 4px">${esc(mailAddress(mail.locale))}</p><p style="font-size:13px;color:#5c564e;margin:0">Fatlum Jewelry · ${esc(CONTACT.email)}</p>`,
+  );
   const subject = de ? `Ihre Anfrage bei Fatlum Jewelry ${ref}` : `Your Fatlum Jewelry request ${ref}`;
   return { text, html, subject };
 }
