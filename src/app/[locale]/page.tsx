@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Shell } from "@/components/chrome";
+import { HomeHero } from "@/components/home-hero";
 import { ProductVisual } from "@/components/product-visual";
 import { StudioFrame } from "@/components/studio-image";
 import { getProducts } from "@/lib/catalog";
@@ -40,22 +41,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     address: { "@type": "PostalAddress", streetAddress: CONTACT.street, postalCode: "80539", addressLocality: "München", addressCountry: "DE" },
   };
   return (
-    <Shell l={locale} wide>
+    <Shell l={locale} wide leading={<HomeHero locale={locale} copy={t.hero} />}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <section className="grid items-center gap-8 pb-8 pt-4 lg:h-[calc(100svh-7rem)] lg:grid-cols-12 lg:gap-16 lg:pb-6 lg:pt-0" data-testid="home-hero">
-        <div className="order-1 lg:order-2 lg:col-span-7">
-          <StudioFrame id="hero-rings" locale={locale} sizes={imageSizes.hero} priority ratio="aspect-[5/4] sm:aspect-[4/3] lg:aspect-[4/3]" />
-        </div>
-        <div className="order-2 lg:order-1 lg:col-span-5">
-          <p className="text-[11px] uppercase tracking-[0.22em] text-metal">{t.hero.kicker}</p>
-          <h1 className="mt-4 font-serif text-[2.6rem] leading-[0.98] tracking-[-0.03em] sm:text-6xl lg:text-7xl">{t.hero.title}</h1>
-          <p className="mt-5 max-w-md text-[15px] leading-relaxed text-stone md:text-base">{t.hero.text}</p>
-          <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
-            <Link className="inline-flex min-h-11 items-center border-b border-ink text-[11px] uppercase tracking-[0.18em]" href={`/${locale}/konfigurator`}>{t.hero.ctaConfig}</Link>
-            <Link className="inline-flex min-h-11 items-center border-b border-line text-[11px] uppercase tracking-[0.18em] text-stone" href={`/${locale}/kollektion/trauringe`}>{t.hero.ctaRings}</Link>
-          </div>
-        </div>
-      </section>
 
       <ul className="border-t border-line">
         {t.landing.rows.map(([title, note, href]) => {
